@@ -1,0 +1,44 @@
+import math
+
+
+def eh_primo(n: int) -> bool:
+
+    if n <= 1:
+        return False
+    if n == 2:
+        return True
+
+    if n % 2 == 0:
+        return False
+
+    limite = int(math.sqrt(n))
+
+    for i in range(3, limite + 1, 2):
+        if n % i == 0:
+            return False
+
+    return True
+
+def testar_primos_ate_cem():
+
+    print("Verificador de Números Primos de 1 a 100")
+   
+
+    primos_encontrados = []
+
+    for numero in range(1, 101):
+        if eh_primo(numero):
+            resultado = "PRIMO"
+            primos_encontrados.append(numero)
+        else:
+            resultado = "NÃO PRIMO"
+
+        print(f"Número {numero:3d}: {resultado}")
+
+
+    print(f"Total de primos encontrados (1 a 100): {len(primos_encontrados)}")
+    print(f"Lista de Primos: {primos_encontrados}")
+
+
+if __name__ == "__main__":
+    testar_primos_ate_cem()
